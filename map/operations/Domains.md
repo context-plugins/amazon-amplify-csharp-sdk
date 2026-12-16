@@ -12,6 +12,7 @@ Accessor: `client.Domains` · Source: `src/AmazonAmplify/Api/Domains.cs` · 5 op
 - **Signature**: `CreateDomainAssociation2(CreateDomainAssociation2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`
 - **Returns**: `CreateDomainAssociationResult`
+- **Result**: `Task<ApiResult<CreateDomainAssociationResult, CreateDomainAssociation2Error>> CreateDomainAssociation2AsResult(CreateDomainAssociation2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDomainAssociation2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetDependentServiceFailureException([NotNullWhen(true)] out DependentServiceFailureException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -34,6 +35,7 @@ Accessor: `client.Domains` · Source: `src/AmazonAmplify/Api/Domains.cs` · 5 op
 - **Signature**: `DeleteDomainAssociation(DeleteDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`, `DomainName`
 - **Returns**: `DeleteDomainAssociationResult`
+- **Result**: `Task<ApiResult<DeleteDomainAssociationResult, DeleteDomainAssociationError>> DeleteDomainAssociationAsResult(DeleteDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteDomainAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetDependentServiceFailureException([NotNullWhen(true)] out DependentServiceFailureException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Domains` · Source: `src/AmazonAmplify/Api/Domains.cs` · 5 op
 - **Signature**: `GetDomainAssociation(GetDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`, `DomainName`
 - **Returns**: `GetDomainAssociationResult`
+- **Result**: `Task<ApiResult<GetDomainAssociationResult, GetDomainAssociationError>> GetDomainAssociationAsResult(GetDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDomainAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -74,6 +77,7 @@ Accessor: `client.Domains` · Source: `src/AmazonAmplify/Api/Domains.cs` · 5 op
   - required: `AppId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListDomainAssociationsResult`
+- **Result**: `Task<ApiResult<ListDomainAssociationsResult, ListDomainAssociations2Error>> ListDomainAssociations2AsResult(ListDomainAssociations2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomainAssociations2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -92,6 +96,7 @@ Accessor: `client.Domains` · Source: `src/AmazonAmplify/Api/Domains.cs` · 5 op
 - **Signature**: `UpdateDomainAssociation(UpdateDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`, `DomainName`
 - **Returns**: `UpdateDomainAssociationResult`
+- **Result**: `Task<ApiResult<UpdateDomainAssociationResult, UpdateDomainAssociationError>> UpdateDomainAssociationAsResult(UpdateDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateDomainAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetDependentServiceFailureException([NotNullWhen(true)] out DependentServiceFailureException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -11,6 +11,7 @@ Accessor: `client.Apps` · Source: `src/AmazonAmplify/Api/Apps.cs` · 9 operatio
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateApp(CreateAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateAppResult`
+- **Result**: `Task<ApiResult<CreateAppResult, CreateAppError>> CreateAppAsResult(CreateAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAppError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetDependentServiceFailureException([NotNullWhen(true)] out DependentServiceFailureException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Apps` · Source: `src/AmazonAmplify/Api/Apps.cs` · 9 operatio
 - **Signature**: `CreateBranch(CreateBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`
 - **Returns**: `CreateBranchResult`
+- **Result**: `Task<ApiResult<CreateBranchResult, CreateBranchError>> CreateBranchAsResult(CreateBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateBranchError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetDependentServiceFailureException([NotNullWhen(true)] out DependentServiceFailureException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -54,6 +56,7 @@ Accessor: `client.Apps` · Source: `src/AmazonAmplify/Api/Apps.cs` · 9 operatio
 - **Signature**: `CreateDomainAssociation(CreateDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`
 - **Returns**: `CreateDomainAssociationResult`
+- **Result**: `Task<ApiResult<CreateDomainAssociationResult, CreateDomainAssociationError>> CreateDomainAssociationAsResult(CreateDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateDomainAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetDependentServiceFailureException([NotNullWhen(true)] out DependentServiceFailureException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -76,6 +79,7 @@ Accessor: `client.Apps` · Source: `src/AmazonAmplify/Api/Apps.cs` · 9 operatio
 - **Signature**: `DeleteApp(DeleteAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`
 - **Returns**: `DeleteAppResult`
+- **Result**: `Task<ApiResult<DeleteAppResult, DeleteAppError>> DeleteAppAsResult(DeleteAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAppError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetDependentServiceFailureException([NotNullWhen(true)] out DependentServiceFailureException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -96,6 +100,7 @@ Accessor: `client.Apps` · Source: `src/AmazonAmplify/Api/Apps.cs` · 9 operatio
 - **Signature**: `GetApp(GetAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`
 - **Returns**: `GetAppResult`
+- **Result**: `Task<ApiResult<GetAppResult, GetAppError>> GetAppAsResult(GetAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAppError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -115,6 +120,7 @@ Accessor: `client.Apps` · Source: `src/AmazonAmplify/Api/Apps.cs` · 9 operatio
 - **Signature**: `ListApps(ListAppsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListAppsResult`
+- **Result**: `Task<ApiResult<ListAppsResult, ListAppsError>> ListAppsAsResult(ListAppsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAppsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -134,6 +140,7 @@ Accessor: `client.Apps` · Source: `src/AmazonAmplify/Api/Apps.cs` · 9 operatio
   - required: `AppId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListBranchesResult`
+- **Result**: `Task<ApiResult<ListBranchesResult, ListBranchesError>> ListBranchesAsResult(ListBranchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBranchesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -153,6 +160,7 @@ Accessor: `client.Apps` · Source: `src/AmazonAmplify/Api/Apps.cs` · 9 operatio
   - required: `AppId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListDomainAssociationsResult`
+- **Result**: `Task<ApiResult<ListDomainAssociationsResult, ListDomainAssociationsError>> ListDomainAssociationsAsResult(ListDomainAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListDomainAssociationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -171,6 +179,7 @@ Accessor: `client.Apps` · Source: `src/AmazonAmplify/Api/Apps.cs` · 9 operatio
 - **Signature**: `UpdateApp(UpdateAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`
 - **Returns**: `UpdateAppResult`
+- **Result**: `Task<ApiResult<UpdateAppResult, UpdateAppError>> UpdateAppAsResult(UpdateAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAppError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

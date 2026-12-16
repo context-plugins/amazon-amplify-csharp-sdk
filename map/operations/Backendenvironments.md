@@ -12,6 +12,7 @@ Accessor: `client.Backendenvironments` · Source: `src/AmazonAmplify/Api/Backend
 - **Signature**: `CreateBackendEnvironment(CreateBackendEnvironmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`
 - **Returns**: `CreateBackendEnvironmentResult`
+- **Result**: `Task<ApiResult<CreateBackendEnvironmentResult, CreateBackendEnvironmentError>> CreateBackendEnvironmentAsResult(CreateBackendEnvironmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateBackendEnvironmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.Backendenvironments` · Source: `src/AmazonAmplify/Api/Backend
 - **Signature**: `DeleteBackendEnvironment(DeleteBackendEnvironmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`, `EnvironmentName`
 - **Returns**: `DeleteBackendEnvironmentResult`
+- **Result**: `Task<ApiResult<DeleteBackendEnvironmentResult, DeleteBackendEnvironmentError>> DeleteBackendEnvironmentAsResult(DeleteBackendEnvironmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteBackendEnvironmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetDependentServiceFailureException([NotNullWhen(true)] out DependentServiceFailureException? value)` [503] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.Backendenvironments` · Source: `src/AmazonAmplify/Api/Backend
 - **Signature**: `GetBackendEnvironment(GetBackendEnvironmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AppId`, `EnvironmentName`
 - **Returns**: `GetBackendEnvironmentResult`
+- **Result**: `Task<ApiResult<GetBackendEnvironmentResult, GetBackendEnvironmentError>> GetBackendEnvironmentAsResult(GetBackendEnvironmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetBackendEnvironmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetNotFoundException([NotNullWhen(true)] out NotFoundException? value)` [404] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.Backendenvironments` · Source: `src/AmazonAmplify/Api/Backend
   - required: `AppId`
 - **Query params (wire ← C#)**: `environmentName` ← `EnvironmentName`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListBackendEnvironmentsResult`
+- **Result**: `Task<ApiResult<ListBackendEnvironmentsResult, ListBackendEnvironmentsError>> ListBackendEnvironmentsAsResult(ListBackendEnvironmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListBackendEnvironmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetBadRequestException([NotNullWhen(true)] out BadRequestException? value)` [400] · `TryGetUnauthorizedException([NotNullWhen(true)] out UnauthorizedException? value)` [401] · `TryGetInternalFailureException([NotNullWhen(true)] out InternalFailureException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateAppError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Apps.CreateAppAsResult(new CreateAppRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAppResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateAppError> ex)
 **OnSuccess**: <code>[CreateAppResult](src/AmazonAmplify/Models/CreateAppResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[CreateAppError](src/AmazonAmplify/Errors/CreateAppError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAppResult, CreateAppError&gt;&gt; CreateAppAsResult(CreateAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -115,6 +141,30 @@ catch (ApiException<CreateBranchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Apps.CreateBranchAsResult(new CreateBranchRequest { AppId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateBranchResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -133,6 +183,8 @@ catch (ApiException<CreateBranchError> ex)
 **OnSuccess**: <code>[CreateBranchResult](src/AmazonAmplify/Models/CreateBranchResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[CreateBranchError](src/AmazonAmplify/Errors/CreateBranchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateBranchResult, CreateBranchError&gt;&gt; CreateBranchAsResult(CreateBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -184,6 +236,33 @@ catch (ApiException<CreateDomainAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Apps.CreateDomainAssociationAsResult(new CreateDomainAssociationRequest
+{
+    AppId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDomainAssociationResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -202,6 +281,8 @@ catch (ApiException<CreateDomainAssociationError> ex)
 **OnSuccess**: <code>[CreateDomainAssociationResult](src/AmazonAmplify/Models/CreateDomainAssociationResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[CreateDomainAssociationError](src/AmazonAmplify/Errors/CreateDomainAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDomainAssociationResult, CreateDomainAssociationError&gt;&gt; CreateDomainAssociationAsResult(CreateDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -250,6 +331,30 @@ catch (ApiException<DeleteAppError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Apps.DeleteAppAsResult(new DeleteAppRequest { AppId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteAppResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -268,6 +373,8 @@ catch (ApiException<DeleteAppError> ex)
 **OnSuccess**: <code>[DeleteAppResult](src/AmazonAmplify/Models/DeleteAppResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[DeleteAppError](src/AmazonAmplify/Errors/DeleteAppError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteAppResult, DeleteAppError&gt;&gt; DeleteAppAsResult(DeleteAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -316,6 +423,30 @@ catch (ApiException<GetAppError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Apps.GetAppAsResult(new GetAppRequest { AppId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAppResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -334,6 +465,8 @@ catch (ApiException<GetAppError> ex)
 **OnSuccess**: <code>[GetAppResult](src/AmazonAmplify/Models/GetAppResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[GetAppError](src/AmazonAmplify/Errors/GetAppError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAppResult, GetAppError&gt;&gt; GetAppAsResult(GetAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -382,6 +515,30 @@ catch (ApiException<ListAppsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Apps.ListAppsAsResult(new ListAppsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAppsResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -400,6 +557,8 @@ catch (ApiException<ListAppsError> ex)
 **OnSuccess**: <code>[ListAppsResult](src/AmazonAmplify/Models/ListAppsResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListAppsError](src/AmazonAmplify/Errors/ListAppsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAppsResult, ListAppsError&gt;&gt; ListAppsAsResult(ListAppsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -448,6 +607,30 @@ catch (ApiException<ListBranchesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Apps.ListBranchesAsResult(new ListBranchesRequest { AppId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBranchesResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -466,6 +649,8 @@ catch (ApiException<ListBranchesError> ex)
 **OnSuccess**: <code>[ListBranchesResult](src/AmazonAmplify/Models/ListBranchesResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListBranchesError](src/AmazonAmplify/Errors/ListBranchesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBranchesResult, ListBranchesError&gt;&gt; ListBranchesAsResult(ListBranchesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -517,6 +702,33 @@ catch (ApiException<ListDomainAssociationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Apps.ListDomainAssociationsAsResult(new ListDomainAssociationsRequest
+{
+    AppId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDomainAssociationsResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -535,6 +747,8 @@ catch (ApiException<ListDomainAssociationsError> ex)
 **OnSuccess**: <code>[ListDomainAssociationsResult](src/AmazonAmplify/Models/ListDomainAssociationsResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListDomainAssociationsError](src/AmazonAmplify/Errors/ListDomainAssociationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDomainAssociationsResult, ListDomainAssociationsError&gt;&gt; ListDomainAssociationsAsResult(ListDomainAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -583,6 +797,30 @@ catch (ApiException<UpdateAppError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Apps.UpdateAppAsResult(new UpdateAppRequest { AppId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAppResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -601,6 +839,8 @@ catch (ApiException<UpdateAppError> ex)
 **OnSuccess**: <code>[UpdateAppResult](src/AmazonAmplify/Models/UpdateAppResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[UpdateAppError](src/AmazonAmplify/Errors/UpdateAppError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAppResult, UpdateAppError&gt;&gt; UpdateAppAsResult(UpdateAppRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -656,6 +896,33 @@ catch (ApiException<CreateBackendEnvironmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Backendenvironments.CreateBackendEnvironmentAsResult(new CreateBackendEnvironmentRequest
+{
+    AppId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateBackendEnvironmentResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -674,6 +941,8 @@ catch (ApiException<CreateBackendEnvironmentError> ex)
 **OnSuccess**: <code>[CreateBackendEnvironmentResult](src/AmazonAmplify/Models/CreateBackendEnvironmentResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[CreateBackendEnvironmentError](src/AmazonAmplify/Errors/CreateBackendEnvironmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateBackendEnvironmentResult, CreateBackendEnvironmentError&gt;&gt; CreateBackendEnvironmentAsResult(CreateBackendEnvironmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -726,6 +995,34 @@ catch (ApiException<DeleteBackendEnvironmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Backendenvironments.DeleteBackendEnvironmentAsResult(new DeleteBackendEnvironmentRequest
+{
+    AppId = "some example string",
+    EnvironmentName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteBackendEnvironmentResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -744,6 +1041,8 @@ catch (ApiException<DeleteBackendEnvironmentError> ex)
 **OnSuccess**: <code>[DeleteBackendEnvironmentResult](src/AmazonAmplify/Models/DeleteBackendEnvironmentResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[DeleteBackendEnvironmentError](src/AmazonAmplify/Errors/DeleteBackendEnvironmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteBackendEnvironmentResult, DeleteBackendEnvironmentError&gt;&gt; DeleteBackendEnvironmentAsResult(DeleteBackendEnvironmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -796,6 +1095,34 @@ catch (ApiException<GetBackendEnvironmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Backendenvironments.GetBackendEnvironmentAsResult(new GetBackendEnvironmentRequest
+{
+    AppId = "some example string",
+    EnvironmentName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetBackendEnvironmentResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -814,6 +1141,8 @@ catch (ApiException<GetBackendEnvironmentError> ex)
 **OnSuccess**: <code>[GetBackendEnvironmentResult](src/AmazonAmplify/Models/GetBackendEnvironmentResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[GetBackendEnvironmentError](src/AmazonAmplify/Errors/GetBackendEnvironmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetBackendEnvironmentResult, GetBackendEnvironmentError&gt;&gt; GetBackendEnvironmentAsResult(GetBackendEnvironmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -865,6 +1194,33 @@ catch (ApiException<ListBackendEnvironmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Backendenvironments.ListBackendEnvironmentsAsResult(new ListBackendEnvironmentsRequest
+{
+    AppId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBackendEnvironmentsResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -883,6 +1239,8 @@ catch (ApiException<ListBackendEnvironmentsError> ex)
 **OnSuccess**: <code>[ListBackendEnvironmentsResult](src/AmazonAmplify/Models/ListBackendEnvironmentsResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListBackendEnvironmentsError](src/AmazonAmplify/Errors/ListBackendEnvironmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBackendEnvironmentsResult, ListBackendEnvironmentsError&gt;&gt; ListBackendEnvironmentsAsResult(ListBackendEnvironmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -935,6 +1293,30 @@ catch (ApiException<CreateBranch2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Branches.CreateBranch2AsResult(new CreateBranch2Request { AppId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateBranchResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -953,6 +1335,8 @@ catch (ApiException<CreateBranch2Error> ex)
 **OnSuccess**: <code>[CreateBranchResult](src/AmazonAmplify/Models/CreateBranchResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[CreateBranch2Error](src/AmazonAmplify/Errors/CreateBranch2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateBranchResult, CreateBranch2Error&gt;&gt; CreateBranch2AsResult(CreateBranch2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1005,6 +1389,34 @@ catch (ApiException<DeleteBranchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Branches.DeleteBranchAsResult(new DeleteBranchRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteBranchResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1023,6 +1435,8 @@ catch (ApiException<DeleteBranchError> ex)
 **OnSuccess**: <code>[DeleteBranchResult](src/AmazonAmplify/Models/DeleteBranchResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[DeleteBranchError](src/AmazonAmplify/Errors/DeleteBranchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteBranchResult, DeleteBranchError&gt;&gt; DeleteBranchAsResult(DeleteBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1075,6 +1489,34 @@ catch (ApiException<GetBranchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Branches.GetBranchAsResult(new GetBranchRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetBranchResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1093,6 +1535,8 @@ catch (ApiException<GetBranchError> ex)
 **OnSuccess**: <code>[GetBranchResult](src/AmazonAmplify/Models/GetBranchResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[GetBranchError](src/AmazonAmplify/Errors/GetBranchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetBranchResult, GetBranchError&gt;&gt; GetBranchAsResult(GetBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1141,6 +1585,30 @@ catch (ApiException<ListBranches2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Branches.ListBranches2AsResult(new ListBranches2Request { AppId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListBranchesResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1159,6 +1627,8 @@ catch (ApiException<ListBranches2Error> ex)
 **OnSuccess**: <code>[ListBranchesResult](src/AmazonAmplify/Models/ListBranchesResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListBranches2Error](src/AmazonAmplify/Errors/ListBranches2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListBranchesResult, ListBranches2Error&gt;&gt; ListBranches2AsResult(ListBranches2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1211,6 +1681,34 @@ catch (ApiException<UpdateBranchError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Branches.UpdateBranchAsResult(new UpdateBranchRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateBranchResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1229,6 +1727,8 @@ catch (ApiException<UpdateBranchError> ex)
 **OnSuccess**: <code>[UpdateBranchResult](src/AmazonAmplify/Models/UpdateBranchResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[UpdateBranchError](src/AmazonAmplify/Errors/UpdateBranchError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateBranchResult, UpdateBranchError&gt;&gt; UpdateBranchAsResult(UpdateBranchRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1284,6 +1784,33 @@ catch (ApiException<CreateDomainAssociation2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.CreateDomainAssociation2AsResult(new CreateDomainAssociation2Request
+{
+    AppId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDomainAssociationResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1302,6 +1829,8 @@ catch (ApiException<CreateDomainAssociation2Error> ex)
 **OnSuccess**: <code>[CreateDomainAssociationResult](src/AmazonAmplify/Models/CreateDomainAssociationResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[CreateDomainAssociation2Error](src/AmazonAmplify/Errors/CreateDomainAssociation2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDomainAssociationResult, CreateDomainAssociation2Error&gt;&gt; CreateDomainAssociation2AsResult(CreateDomainAssociation2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1354,6 +1883,34 @@ catch (ApiException<DeleteDomainAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.DeleteDomainAssociationAsResult(new DeleteDomainAssociationRequest
+{
+    AppId = "some example string",
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteDomainAssociationResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1372,6 +1929,8 @@ catch (ApiException<DeleteDomainAssociationError> ex)
 **OnSuccess**: <code>[DeleteDomainAssociationResult](src/AmazonAmplify/Models/DeleteDomainAssociationResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[DeleteDomainAssociationError](src/AmazonAmplify/Errors/DeleteDomainAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteDomainAssociationResult, DeleteDomainAssociationError&gt;&gt; DeleteDomainAssociationAsResult(DeleteDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1424,6 +1983,34 @@ catch (ApiException<GetDomainAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.GetDomainAssociationAsResult(new GetDomainAssociationRequest
+{
+    AppId = "some example string",
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDomainAssociationResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1442,6 +2029,8 @@ catch (ApiException<GetDomainAssociationError> ex)
 **OnSuccess**: <code>[GetDomainAssociationResult](src/AmazonAmplify/Models/GetDomainAssociationResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[GetDomainAssociationError](src/AmazonAmplify/Errors/GetDomainAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDomainAssociationResult, GetDomainAssociationError&gt;&gt; GetDomainAssociationAsResult(GetDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1493,6 +2082,33 @@ catch (ApiException<ListDomainAssociations2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.ListDomainAssociations2AsResult(new ListDomainAssociations2Request
+{
+    AppId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListDomainAssociationsResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1511,6 +2127,8 @@ catch (ApiException<ListDomainAssociations2Error> ex)
 **OnSuccess**: <code>[ListDomainAssociationsResult](src/AmazonAmplify/Models/ListDomainAssociationsResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListDomainAssociations2Error](src/AmazonAmplify/Errors/ListDomainAssociations2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListDomainAssociationsResult, ListDomainAssociations2Error&gt;&gt; ListDomainAssociations2AsResult(ListDomainAssociations2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1563,6 +2181,34 @@ catch (ApiException<UpdateDomainAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Domains.UpdateDomainAssociationAsResult(new UpdateDomainAssociationRequest
+{
+    AppId = "some example string",
+    DomainName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateDomainAssociationResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1581,6 +2227,8 @@ catch (ApiException<UpdateDomainAssociationError> ex)
 **OnSuccess**: <code>[UpdateDomainAssociationResult](src/AmazonAmplify/Models/UpdateDomainAssociationResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[UpdateDomainAssociationError](src/AmazonAmplify/Errors/UpdateDomainAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateDomainAssociationResult, UpdateDomainAssociationError&gt;&gt; UpdateDomainAssociationAsResult(UpdateDomainAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1638,6 +2286,35 @@ catch (ApiException<DeleteJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.DeleteJobAsResult(new DeleteJobRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteJobResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1656,6 +2333,8 @@ catch (ApiException<DeleteJobError> ex)
 **OnSuccess**: <code>[DeleteJobResult](src/AmazonAmplify/Models/DeleteJobResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[DeleteJobError](src/AmazonAmplify/Errors/DeleteJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteJobResult, DeleteJobError&gt;&gt; DeleteJobAsResult(DeleteJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1709,6 +2388,35 @@ catch (ApiException<GetJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.GetJobAsResult(new GetJobRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetJobResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1727,6 +2435,8 @@ catch (ApiException<GetJobError> ex)
 **OnSuccess**: <code>[GetJobResult](src/AmazonAmplify/Models/GetJobResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[GetJobError](src/AmazonAmplify/Errors/GetJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetJobResult, GetJobError&gt;&gt; GetJobAsResult(GetJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1779,6 +2489,34 @@ catch (ApiException<ListJobsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.ListJobsAsResult(new ListJobsRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListJobsResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1797,6 +2535,8 @@ catch (ApiException<ListJobsError> ex)
 **OnSuccess**: <code>[ListJobsResult](src/AmazonAmplify/Models/ListJobsResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListJobsError](src/AmazonAmplify/Errors/ListJobsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListJobsResult, ListJobsError&gt;&gt; ListJobsAsResult(ListJobsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1849,6 +2589,34 @@ catch (ApiException<StartJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Jobs.StartJobAsResult(new StartJobRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartJobResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1867,6 +2635,8 @@ catch (ApiException<StartJobError> ex)
 **OnSuccess**: <code>[StartJobResult](src/AmazonAmplify/Models/StartJobResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[StartJobError](src/AmazonAmplify/Errors/StartJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartJobResult, StartJobError&gt;&gt; StartJobAsResult(StartJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1923,6 +2693,34 @@ catch (ApiException<CreateDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.CreateDeploymentAsResult(new CreateDeploymentRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateDeploymentResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1941,6 +2739,8 @@ catch (ApiException<CreateDeploymentError> ex)
 **OnSuccess**: <code>[CreateDeploymentResult](src/AmazonAmplify/Models/CreateDeploymentResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[CreateDeploymentError](src/AmazonAmplify/Errors/CreateDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateDeploymentResult, CreateDeploymentError&gt;&gt; CreateDeploymentAsResult(CreateDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1992,6 +2792,33 @@ catch (ApiException<GenerateAccessLogsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GenerateAccessLogsAsResult(new GenerateAccessLogsRequest
+{
+    AppId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GenerateAccessLogsResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2010,6 +2837,8 @@ catch (ApiException<GenerateAccessLogsError> ex)
 **OnSuccess**: <code>[GenerateAccessLogsResult](src/AmazonAmplify/Models/GenerateAccessLogsResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[GenerateAccessLogsError](src/AmazonAmplify/Errors/GenerateAccessLogsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GenerateAccessLogsResult, GenerateAccessLogsError&gt;&gt; GenerateAccessLogsAsResult(GenerateAccessLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2061,6 +2890,33 @@ catch (ApiException<GetArtifactUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetArtifactUrlAsResult(new GetArtifactUrlRequest
+{
+    ArtifactId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetArtifactUrlResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2079,6 +2935,8 @@ catch (ApiException<GetArtifactUrlError> ex)
 **OnSuccess**: <code>[GetArtifactUrlResult](src/AmazonAmplify/Models/GetArtifactUrlResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[GetArtifactUrlError](src/AmazonAmplify/Errors/GetArtifactUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetArtifactUrlResult, GetArtifactUrlError&gt;&gt; GetArtifactUrlAsResult(GetArtifactUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2132,6 +2990,35 @@ catch (ApiException<ListArtifactsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListArtifactsAsResult(new ListArtifactsRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListArtifactsResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2150,6 +3037,8 @@ catch (ApiException<ListArtifactsError> ex)
 **OnSuccess**: <code>[ListArtifactsResult](src/AmazonAmplify/Models/ListArtifactsResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListArtifactsError](src/AmazonAmplify/Errors/ListArtifactsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListArtifactsResult, ListArtifactsError&gt;&gt; ListArtifactsAsResult(ListArtifactsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2202,6 +3091,34 @@ catch (ApiException<StartDeploymentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartDeploymentAsResult(new StartDeploymentRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartDeploymentResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2220,6 +3137,8 @@ catch (ApiException<StartDeploymentError> ex)
 **OnSuccess**: <code>[StartDeploymentResult](src/AmazonAmplify/Models/StartDeploymentResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[StartDeploymentError](src/AmazonAmplify/Errors/StartDeploymentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartDeploymentResult, StartDeploymentError&gt;&gt; StartDeploymentAsResult(StartDeploymentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2273,6 +3192,35 @@ catch (ApiException<StopJobError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StopJobAsResult(new StopJobRequest
+{
+    AppId = "some example string",
+    BranchName = "some example string",
+    JobId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopJobResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2291,6 +3239,8 @@ catch (ApiException<StopJobError> ex)
 **OnSuccess**: <code>[StopJobResult](src/AmazonAmplify/Models/StopJobResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[StopJobError](src/AmazonAmplify/Errors/StopJobError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopJobResult, StopJobError&gt;&gt; StopJobAsResult(StopJobRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2346,6 +3296,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2364,6 +3341,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonAmplify/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonAmplify/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2412,6 +3391,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2430,6 +3433,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonAmplify/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2482,6 +3487,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2500,6 +3533,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonAmplify/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2552,6 +3587,30 @@ catch (ApiException<CreateWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.CreateWebhookAsResult(new CreateWebhookRequest { AppId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateWebhookResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2570,6 +3629,8 @@ catch (ApiException<CreateWebhookError> ex)
 **OnSuccess**: <code>[CreateWebhookResult](src/AmazonAmplify/Models/CreateWebhookResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[CreateWebhookError](src/AmazonAmplify/Errors/CreateWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateWebhookResult, CreateWebhookError&gt;&gt; CreateWebhookAsResult(CreateWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2621,6 +3682,33 @@ catch (ApiException<DeleteWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.DeleteWebhookAsResult(new DeleteWebhookRequest
+{
+    WebhookId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeleteWebhookResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2639,6 +3727,8 @@ catch (ApiException<DeleteWebhookError> ex)
 **OnSuccess**: <code>[DeleteWebhookResult](src/AmazonAmplify/Models/DeleteWebhookResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[DeleteWebhookError](src/AmazonAmplify/Errors/DeleteWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeleteWebhookResult, DeleteWebhookError&gt;&gt; DeleteWebhookAsResult(DeleteWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2687,6 +3777,30 @@ catch (ApiException<GetWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.GetWebhookAsResult(new GetWebhookRequest { WebhookId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetWebhookResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2705,6 +3819,8 @@ catch (ApiException<GetWebhookError> ex)
 **OnSuccess**: <code>[GetWebhookResult](src/AmazonAmplify/Models/GetWebhookResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[GetWebhookError](src/AmazonAmplify/Errors/GetWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetWebhookResult, GetWebhookError&gt;&gt; GetWebhookAsResult(GetWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2753,6 +3869,30 @@ catch (ApiException<ListWebhooksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.ListWebhooksAsResult(new ListWebhooksRequest { AppId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListWebhooksResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2771,6 +3911,8 @@ catch (ApiException<ListWebhooksError> ex)
 **OnSuccess**: <code>[ListWebhooksResult](src/AmazonAmplify/Models/ListWebhooksResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[ListWebhooksError](src/AmazonAmplify/Errors/ListWebhooksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListWebhooksResult, ListWebhooksError&gt;&gt; ListWebhooksAsResult(ListWebhooksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2822,6 +3964,33 @@ catch (ApiException<UpdateWebhookError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.WebhooksApi.UpdateWebhookAsResult(new UpdateWebhookRequest
+{
+    WebhookId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateWebhookResult
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetBadRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type BadRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2840,6 +4009,8 @@ catch (ApiException<UpdateWebhookError> ex)
 **OnSuccess**: <code>[UpdateWebhookResult](src/AmazonAmplify/Models/UpdateWebhookResult.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAmplify/Core/Exceptions/ApiException.cs)&lt;[UpdateWebhookError](src/AmazonAmplify/Errors/UpdateWebhookError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateWebhookResult, UpdateWebhookError&gt;&gt; UpdateWebhookAsResult(UpdateWebhookRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

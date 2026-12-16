@@ -58,6 +58,36 @@ public sealed class Jobs
             cancellationToken);
 
     /// <summary>
+    /// Delete Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="DeleteJobResult"/> of <see cref="DeleteJobError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a job for a branch of an Amplify app.
+    /// </remarks>
+    public Task<ApiResult<DeleteJobResult, DeleteJobError>> DeleteJobAsResult(DeleteJobRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/apps/{appId}/branches/{branchName}/jobs/{jobId}"),
+            [
+                new TemplateParam("appId", request.AppId),
+                new TemplateParam("branchName", request.BranchName),
+                new TemplateParam("jobId", request.JobId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<DeleteJobResult>(),
+            DeleteJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Get Job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -72,6 +102,36 @@ public sealed class Jobs
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/apps/{appId}/branches/{branchName}/jobs/{jobId}"),
+            [
+                new TemplateParam("appId", request.AppId),
+                new TemplateParam("branchName", request.BranchName),
+                new TemplateParam("jobId", request.JobId),
+            ],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetJobResult>(),
+            GetJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Get Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetJobResult"/> of <see cref="GetJobError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a job for a branch of an Amplify app.
+    /// </remarks>
+    public Task<ApiResult<GetJobResult, GetJobError>> GetJobAsResult(GetJobRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/apps/{appId}/branches/{branchName}/jobs/{jobId}"),
             [
                 new TemplateParam("appId", request.AppId),
@@ -116,6 +176,32 @@ public sealed class Jobs
             cancellationToken);
 
     /// <summary>
+    /// List Jobs
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListJobsResult"/> of <see cref="ListJobsError"/> instance.</returns>
+    /// <remarks>
+    /// Lists the jobs for a branch of an Amplify app.
+    /// </remarks>
+    public Task<ApiResult<ListJobsResult, ListJobsError>> ListJobsAsResult(ListJobsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/apps/{appId}/branches/{branchName}/jobs"),
+            [new TemplateParam("appId", request.AppId), new TemplateParam("branchName", request.BranchName)],
+            [new Param("nextToken", request.NextToken), new Param("maxResults", request.MaxResults)],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListJobsResult>(),
+            ListJobsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Start Job
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -130,6 +216,32 @@ public sealed class Jobs
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/apps/{appId}/branches/{branchName}/jobs"),
+            [new TemplateParam("appId", request.AppId), new TemplateParam("branchName", request.BranchName)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<StartJobResult>(),
+            StartJobError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Start Job
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="StartJobResult"/> of <see cref="StartJobError"/> instance.</returns>
+    /// <remarks>
+    /// Starts a new job for a branch of an Amplify app.
+    /// </remarks>
+    public Task<ApiResult<StartJobResult, StartJobError>> StartJobAsResult(StartJobRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/apps/{appId}/branches/{branchName}/jobs"),
             [new TemplateParam("appId", request.AppId), new TemplateParam("branchName", request.BranchName)],
             [],
